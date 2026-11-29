@@ -1,4 +1,4 @@
-package com.cache_proxy.cache;
+package com.cache_proxy.core;
 
 import com.cache_proxy.dtos.responses.CacheStatsResponse;
 import com.cache_proxy.models.ClientRequest;
@@ -90,7 +90,7 @@ public class LRUCache {
         return keysList;
     }
 
-    public CacheStatsResponse stats (){
+    public synchronized CacheStatsResponse stats (){
         return new CacheStatsResponse(hits,misses,evictions,expirations,capacity,requestNodeMap.size());
     }
 

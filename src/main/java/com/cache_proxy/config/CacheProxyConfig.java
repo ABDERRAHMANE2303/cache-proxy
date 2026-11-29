@@ -1,6 +1,7 @@
 package com.cache_proxy.config;
 
-import com.cache_proxy.cache.LRUCache;
+import com.cache_proxy.core.LRUCache;
+import com.cache_proxy.core.RateLimiter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
@@ -13,7 +14,11 @@ public class CacheProxyConfig {
 
     @Bean
     public LRUCache lruCache(CacheProxyParameters cachesettings){
-        return new LRUCache(cachesettings.cache().capacity(),Clock.systemUTC(),cachesettings.cache().ttl());
+        return new LRUCache(
+                cachesettings.cache().capacity(),
+                Clock.systemUTC(),
+                cachesettings.cache().ttl()
+        );
     }
 
     @Bean
@@ -26,6 +31,15 @@ public class CacheProxyConfig {
                 .baseUrl(parameters.upstream().baseUrl())
                 .requestFactory(factory)
                 .build();
+    }
+
+    @Bean
+    public RateLimiter rateLimiter(CacheProxyParameters parameters){
+        return new RateLimiter(
+                Clock.systemUTC(),
+                parameters.rateLimiter().maxRequests(),
+                parameters.rateLimiter().windowSize()
+        );
     }
 
 }

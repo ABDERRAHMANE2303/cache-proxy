@@ -1,7 +1,7 @@
 package com.cache_proxy.services;
 
 
-import com.cache_proxy.cache.LRUCache;
+import com.cache_proxy.core.LRUCache;
 import com.cache_proxy.config.CacheProxyParameters;
 import com.cache_proxy.dtos.responses.CacheStatsResponse;
 import com.cache_proxy.dtos.responses.CachedContentResponse;
@@ -12,7 +12,6 @@ import com.cache_proxy.exceptions.custom.UpstreamUnavailableException;
 import com.cache_proxy.models.ClientRequest;
 import com.cache_proxy.models.UpstreamResponse;
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;

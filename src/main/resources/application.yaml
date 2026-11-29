@@ -12,3 +12,6 @@ cache-proxy:
   cache:
     capacity: 1000
     ttl: 60s
+  rate-limiter:
+    window-size: 60s
+    max-requests: 100

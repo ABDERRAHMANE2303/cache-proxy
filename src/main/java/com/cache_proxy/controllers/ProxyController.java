@@ -21,6 +21,7 @@ public class ProxyController {
 
     @GetMapping("/proxy/{*request}")
     public ResponseEntity<byte[]> proxyGet(HttpServletRequest request){
+        String clientIp = request.getRemoteAddr();
         ProxyResponse response = proxyService.handleClientRequest(request);
         return ResponseEntity.status(response.upstreamResponse().statusCode())
                 .contentType(response.upstreamResponse().contentType())

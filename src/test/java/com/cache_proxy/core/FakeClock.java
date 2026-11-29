@@ -1,4 +1,4 @@
-package com.cache_proxy.cache;
+package com.cache_proxy.core;
 
 import java.time.Clock;
 import java.time.Duration;
