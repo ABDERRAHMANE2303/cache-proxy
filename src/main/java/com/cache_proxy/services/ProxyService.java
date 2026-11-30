@@ -3,9 +3,11 @@ package com.cache_proxy.services;
 
 import com.cache_proxy.core.LRUCache;
 import com.cache_proxy.config.CacheProxyParameters;
-import com.cache_proxy.dtos.responses.CacheStatsResponse;
+import com.cache_proxy.core.RateLimiter;
+import com.cache_proxy.dtos.responses.CacheStats;
 import com.cache_proxy.dtos.responses.CachedContentResponse;
 import com.cache_proxy.dtos.responses.ProxyResponse;
+import com.cache_proxy.dtos.responses.StatsResponse;
 import com.cache_proxy.enums.CacheStatus;
 import com.cache_proxy.exceptions.custom.UpstreamTimeoutException;
 import com.cache_proxy.exceptions.custom.UpstreamUnavailableException;
@@ -29,15 +31,18 @@ public class ProxyService {
     private final CacheProxyParameters cacheProxyParameters;
     private final RestClient client;
     private final LRUCache cache;
+    private final RateLimiter rateLimiter;
 
     public ProxyService(
             CacheProxyParameters cacheProxyParameters,
             RestClient client,
-            LRUCache cache
+            LRUCache cache,
+            RateLimiter rateLimiter
             ){
         this.client = client;
         this.cacheProxyParameters = cacheProxyParameters;
         this.cache = cache;
+        this.rateLimiter = rateLimiter;
     }
 
     public ProxyResponse handleClientRequest(HttpServletRequest request) {
@@ -102,8 +107,10 @@ public class ProxyService {
         return res;
     }
 
-    public CacheStatsResponse cacheStats(){
-        return cache.stats();
+    public StatsResponse stats(){
+        CacheStats cacheStats = cache.stats();
+        long rejectedRequests = rateLimiter.stats();
+        return new StatsResponse (rejectedRequests,cacheStats);
     }
 
 }

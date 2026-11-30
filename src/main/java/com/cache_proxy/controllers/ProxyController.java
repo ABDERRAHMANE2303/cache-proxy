@@ -1,10 +1,7 @@
 package com.cache_proxy.controllers;
 
 import com.cache_proxy.core.RateLimiter;
-import com.cache_proxy.dtos.responses.CacheStatsResponse;
-import com.cache_proxy.dtos.responses.CachedContentResponse;
-import com.cache_proxy.dtos.responses.ProxyResponse;
-import com.cache_proxy.dtos.responses.RateLimiterResponse;
+import com.cache_proxy.dtos.responses.*;
 import com.cache_proxy.exceptions.custom.RequestsLimitExceededException;
 import com.cache_proxy.services.ProxyService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -44,8 +41,8 @@ public class ProxyController {
     }
 
     @GetMapping("/cache/stats")
-    ResponseEntity<CacheStatsResponse> cacheStats(){
-        CacheStatsResponse stats = proxyService.cacheStats();
+    ResponseEntity<StatsResponse> cacheStats(){
+        StatsResponse stats = proxyService.stats();
         return ResponseEntity.status(HttpStatus.OK)
                 .body(stats);
     }

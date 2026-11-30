@@ -52,7 +52,9 @@ public class RateLimiter {
         return new RateLimiterResponse(false, Math.ceilDiv(remainingMillis, 1000)); //default division is round down
     }
 
-
+    public synchronized long stats(){
+        return rejected;
+    }
 
     private static class ClientState{
         long windowStart ;
