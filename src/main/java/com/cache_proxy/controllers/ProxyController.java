@@ -7,7 +7,6 @@ import com.cache_proxy.dtos.responses.ProxyResponse;
 import com.cache_proxy.dtos.responses.RateLimiterResponse;
 import com.cache_proxy.exceptions.custom.RequestsLimitExceededException;
 import com.cache_proxy.services.ProxyService;
-import jakarta.servlet.ServletRequest;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -45,7 +44,7 @@ public class ProxyController {
     }
 
     @GetMapping("/cache/stats")
-    ResponseEntity<CacheStatsResponse> cacheStats(ServletRequest servletRequest){
+    ResponseEntity<CacheStatsResponse> cacheStats(){
         CacheStatsResponse stats = proxyService.cacheStats();
         return ResponseEntity.status(HttpStatus.OK)
                 .body(stats);

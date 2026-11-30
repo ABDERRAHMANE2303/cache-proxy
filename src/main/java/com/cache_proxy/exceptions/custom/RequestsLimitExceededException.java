@@ -1,12 +1,12 @@
 package com.cache_proxy.exceptions.custom;
 
 public class RequestsLimitExceededException extends RuntimeException {
-    private final long tryAfter;
-    public RequestsLimitExceededException(long tryAfter) {
-        this.tryAfter = tryAfter;
+    private final long retryAfterSeconds;
+    public RequestsLimitExceededException(long retryAfterSeconds) {
+        this.retryAfterSeconds = retryAfterSeconds;
     }
 
     public long getRetryAfterSeconds() {
-        return tryAfter;
+        return retryAfterSeconds;
     }
 }

@@ -4,19 +4,22 @@ import com.cache_proxy.dtos.responses.RateLimiterResponse;
 
 import java.time.Clock;
 import java.time.Duration;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
 
 public class RateLimiter {
     private final Clock clock;
     private final int maxRequests;
     private final long windowSize;
-    private final ConcurrentHashMap<String,ClientState> clientStateMap = new ConcurrentHashMap<>();
+    private final Map<String,ClientState> clientStateMap = new HashMap<>();
     private long rejected;
 
     public RateLimiter(Clock clock, int maxRequests, Duration windowSize){
         if (maxRequests < 1) throw new IllegalArgumentException("max requests must be at least 1");
         if (windowSize == null || windowSize.toMillis() <= 0)
             throw new IllegalArgumentException("window size must be at least 1 ms");
+        Objects.requireNonNull(clock);
         this.clock = clock;
         this.maxRequests = maxRequests;
         this.windowSize = windowSize.toMillis();
@@ -48,6 +51,8 @@ public class RateLimiter {
         rejected++;
         return new RateLimiterResponse(false, Math.ceilDiv(remainingMillis, 1000)); //default division is round down
     }
+
+
 
     private static class ClientState{
         long windowStart ;
