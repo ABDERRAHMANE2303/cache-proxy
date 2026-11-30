@@ -1,4 +1,4 @@
-package com.cache_proxy.cache;
+package com.cache_proxy.core;
 
 import static org.assertj.core.api.Assertions.*;
 import com.cache_proxy.models.ClientRequest;

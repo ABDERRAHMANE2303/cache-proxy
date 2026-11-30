@@ -1,6 +1,6 @@
 package com.cache_proxy.dtos.responses;
 
-public record CacheStatsResponse(
+public record CacheStats(
         long hits,
         long misses,
         long evictions,
