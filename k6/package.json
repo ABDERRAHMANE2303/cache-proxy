@@ -1,0 +1,12 @@
+{
+  "name": "cache-proxy-k6",
+  "private": true,
+  "description": "k6 benchmarks for cache-proxy. Dev dependencies are only for editor types and tsc; k6 runs the .ts files itself.",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/k6": "^1.0.0",
+    "typescript": "^5.6.0"
+  }
+}
