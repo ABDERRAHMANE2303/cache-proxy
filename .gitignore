@@ -1,3 +1,5 @@
 sheets/
 .idea/
 target
+context/
+k6/results/
